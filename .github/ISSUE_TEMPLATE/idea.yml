@@ -1,0 +1,30 @@
+name: 提个游戏建议 · Suggest an idea
+description: 说说哪一刻可以玩得更好 · Help improve a specific moment in the game
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎用中文或英文写下试玩感受。反馈会公开，请隐去个人信息。
+
+        Chinese and English are welcome. Leave personal information out of this public report.
+  - type: textarea
+    id: moment
+    attributes:
+      label: 当时想做什么？ · What were you trying to do?
+      description: 可以说说当时的武器、关卡和操作方式。 · Mention the weapon, room and controls if relevant.
+      placeholder: 我用触屏玩百斩，想一边瞄准一边看冲刺还剩几次。 / On touch, I want to check my remaining dashes while aiming.
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: 你希望有什么变化？ · What would help?
+      description: 描述想看到的效果即可。 · Describe the outcome you want. No technical solution needed.
+    validations:
+      required: true
+  - type: textarea
+    id: playtest
+    attributes:
+      label: 怎么试出差别？（可选） · How could we test it? (optional)
+      description: 可附挑战码、草图或裁剪过的游戏画面。 · A challenge code, sketch or cropped game screenshot can help.

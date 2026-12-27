@@ -1,0 +1,15 @@
+b 1 digit3 15 #axeStart h 2 %260 #axeHelp
+!turnPage 1 %260 #axeHelp2 !resume 1 %250 +j 35 e 69 #axe1 q 95 #axe2
+q 40 #axeUlt +a +s 46 -a -s -j 35 %260 #axeRound
+digit3 18 #axeResume +j +a 54 #axeRun -a +w 45 -w +d space 68 #axeClash 49 -d 140 %300 #axeRound2
+e +a +s 51 space 12 -s 57 -a 123 -j 18 %290 #axe22
+!extra 1 %230 digit1 2 %240 digit1 1 %250 5 #axeResume22 +j 28 +w space 30 -w q 65 #axeFury +s 59 +a space 48 -s 31 -a e 126 #axePress
++w 33 -w +d space 56 -d 97 -j %270 #axe40
+!heal 2 %250 digit3 2 %260 +j +w 54 -w +a 74 -a q 94 #axeRush +d space 105 -d +s e 47 -s 124 #axeRush2
++a space 8 q 67 -a +s 24 -s 105 -j 12 %300 #axe62
+!extra 2 %230 digit2 1 %230 digit2 2 %240 +j 146 #axe65 126 e 83 #axe72 178 #axe82
+90 -j 12 %300 #axePick
+!heal 1 %210 digit2 2 %210 +j q +a +w 67 -w -a 68 e 65 #axeFinal +s space 43 -s +d 92 -d 125 #axeFinish 232 -j 36 %430 #axeEnd
+!highlight 40 %350 #axeReplay 96 %300 #axeReplay2
+164 #axeReplay3 325 #axeReplayEnd !back 1 %300
+end

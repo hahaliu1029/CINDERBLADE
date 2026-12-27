@@ -1,0 +1,9 @@
+#start
++j 5 #opening5 10 #opening15 25 #opening40
+23 #opening63 25 #opening88
++a +w 20 space 6 #dodge 12 e 8 #eruption -w
++s 18 #zone 16 space 8 #save -a -s 34 #fight5
++d 40 -d 24 #close
+14 +d space 8 #cross 6 -d 16 #cross2
+q +a 3 #q3 4 #q7 4 #q11 5 #ult1 5 #q21 5 #q26 5 #q31 6 #q37 5 #ult2 -a 10 #q52 20 #ult3
+end

@@ -1,0 +1,84 @@
+name: 报告游戏异常 · Report a bug
+description: 卡关、操作失灵、画面或声音异常 · Gameplay, controls, visuals or sound
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请用中文或英文填写。反馈会公开。只需提供试玩条件，请隐去姓名、账号、通知和本机路径。
+
+        Reply in Chinese or English. This report is public. Keep personal details, notifications and local paths out of it.
+  - type: dropdown
+    id: entry
+    attributes:
+      label: 从哪里打开游戏？ · How did you open the game?
+      options:
+        - 离线单文件 · 烬狱之刃.html
+        - 分文件开发版 · index.html
+        - 对战书 · Challenge invitation
+        - 在线试玩 · Web version
+        - 其他或不清楚 · Other or unsure
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: 设备、系统和浏览器 · Device, OS and browser
+      description: 知道版本号的话请附上。模拟设备请注明。 · Include versions if known. Mention any emulation.
+      placeholder: Android 15, Chrome, 手机横屏 / phone in landscape
+    validations:
+      required: true
+  - type: dropdown
+    id: controls
+    attributes:
+      label: 操作方式 · Controls
+      multiple: true
+      options:
+        - 键盘 · Keyboard
+        - 鼠标 · Mouse
+        - 触控 · Touch
+        - 手柄 · Gamepad
+        - 还没开始操作 · Before first input
+        - 其他 · Other
+    validations:
+      required: true
+  - type: input
+    id: run
+    attributes:
+      label: 当时玩到哪了？ · Where in the run?
+      description: 可写模式、武器、难度、房间或击杀数。 · Include the mode, weapon, difficulty, room or kill count.
+      placeholder: 百斩，逐日弓，第 22 斩 / 60-second run, bow, kill 22
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎样触发？ · Steps to reproduce
+      description: 按顺序写下操作。偶尔出现也可以报。 · List your actions in order, even if it only happened once.
+      placeholder: |
+        1. 按 B 进入百斩，按 2 选弓。 / Press B, then 2 for the bow.
+        2. 选完神赐后按住 J。 / Pick a boon, then hold J.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你预期会发生什么？ · Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际发生了什么？ · Actual result
+      description: 可以补充试了几次、出现了几次。 · If possible, include how often it happened.
+    validations:
+      required: true
+  - type: input
+    id: challenge
+    attributes:
+      label: 挑战码（可选） · Challenge code (optional)
+      description: 结算时可复制挑战码。只需文字。 · Copy just the code from the results screen.
+      placeholder: X100-000000T+12731
+  - type: textarea
+    id: media
+    attributes:
+      label: 截图或短视频（可选） · Screenshot or clip (optional)
+      description: 请只保留游戏画面。 · Crop to the game before attaching.

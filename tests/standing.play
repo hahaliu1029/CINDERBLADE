@@ -1,0 +1,9 @@
+@1340,140 16 %405
+!benchmark 12 %410 #benchmarkStart escape 8 %325
+@844,502 3 %420
+!turnPage 3 %360
+escape 2 %280 escape 5 +j e 68 59
+8 q 94 -j digit2 8 +j 282 e 235 q 118 -j @510,680 %280 digit2 25 %270 +j 230 e 323 -j %300 @930,675 %250 @481,678 %270 digit3 4 %270 digit1 8 +j 106 q 246 e 110 228 #standing61
+q 95 -j %320 @934,670 %260 digit2 4 %280 digit2 5 +j 179 e 173 q 240 -j %400 #standing82
+digit2 4 +j 87 e 250 q 296 -j %610 #standingResult
+end

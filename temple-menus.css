@@ -1,0 +1,439 @@
+/* Keep this skin on the seven interactive temple pages. Endings and the
+   exported score card use their own paintings and typography. */
+#screen:has(> :where(.pause,.setup,.guide,.book,.trials,.route,.choose)){
+  --edge:max(1px,2rem);
+  --rail:linear-gradient(90deg,transparent,#966035 15%,#ffe89b 50%,#966035 85%,transparent);
+  --key:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='15'%3E%3Cpath fill='none' stroke='%23c58741' stroke-width='2' d='M0 2h13v7H9V6H6v7h15V6h-4V2h15M25 6v7h7M0 13h2'/%3E%3C/svg%3E");
+  --sun:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'%3E%3Cg fill='none' stroke='%23e6a153'%3E%3Ccircle r='71'/%3E%3Ccircle r='79' stroke-dasharray='2 3.18' stroke-width='8'/%3E%3Ccircle r='86'/%3E%3C/g%3E%3Cpath fill='%23ffda83' d='M0-100 5-86 0-73-5-86ZM100 0 86 5 73 0 86-5ZM0 100-5 86 0 73 5 86ZM-100 0-86-5-73 0-86 5Z'/%3E%3C/svg%3E");
+  --blade:polygon(0 50%,15rem 0,calc(100% - 15rem) 0,100% 50%,calc(100% - 15rem) 100%,15rem 100%);
+  --veil:radial-gradient(ellipse,#070407f8 11%,#0a0509eb 53%,#07040859 95%);
+  background:var(--veil),linear-gradient(#0f05067a,#05040944 55%,#0a02049e),var(--scene) center/100% 100% no-repeat,#080509;
+  backdrop-filter:none;
+  overflow-y:auto;
+  overflow-x:hidden;
+  align-items:safe center;
+  scrollbar-width:thin;
+  scrollbar-color:#a76735 #0c080a;
+
+  & .place{gap:18rem;filter:drop-shadow(0 4rem 2rem #000)}
+  & h1{
+    letter-spacing:.11em;text-indent:.11em;
+    color:#ffe6ab;text-shadow:0 2rem #e9a547,0 5rem #59200e,0 7rem #090307;
+  }
+  & .sub,& .after,& .small{color:#ecd7bb;text-shadow:0 2rem 3rem #030103;text-wrap:balance}
+  & .menuBox:before,& .menuBox:after{
+    clip-path:none;background:var(--rail) top/100% var(--edge) no-repeat,
+      var(--rail) bottom/100% var(--edge) no-repeat,
+      linear-gradient(90deg,transparent,#1b100ee8 16% 84%,transparent);
+  }
+  & .menuBox:after{
+    inset:5rem 0;background:var(--key) top/28rem 11rem repeat-x,var(--key) bottom/28rem 11rem repeat-x;
+    mask-image:linear-gradient(90deg,transparent 3%,#000 39% 61%,transparent 97%);opacity:.52;
+  }
+  & .action{padding-inline:31rem;min-height:62rem;white-space:nowrap}
+  & .action:before,& .action:after{clip-path:var(--blade)}
+  & .action:before{background:linear-gradient(115deg,#e0ac60,#673917 36%,#c18d51 65%,#f3cd79)}
+  & .action:after{inset:var(--edge) calc(var(--edge) * 1.5);background:linear-gradient(155deg,#432619,#160f10 50%,#271510)}
+  & .action.primary:before{background:var(--bronze)}
+  & .action.primary:after{background:linear-gradient(170deg,#e24613,#ac170a 45%,#801109 64%,#a81709 88%,#db4c0e)}
+  & .action.primary{color:#fff5db;text-shadow:0 2rem 2rem #470501;filter:drop-shadow(0 4rem 5rem #0009)}
+  & :is(button,input):focus-visible{outline:max(2px,3rem) solid #ffefb7;outline-offset:max(2px,4rem)}
+  & button:disabled{opacity:.7;filter:grayscale(.56)}
+  & .action:enabled:is(:hover,:focus-visible):before{background:#ffe69b}
+  & kbd{font-variant-numeric:lining-nums;border-radius:2rem;border-color:#bb894b}
+}
+
+/* A full height painting follows the selected weapon. The right hand
+   column uses the same rhythm with or without inventory and heat controls. */
+#screen:has(> :is(.pause,.setup)){
+  --hero:var(--legend,var(--aftermath));
+  --veil:linear-gradient(110deg,#0b0507 21%,#090407f5 50%,#150709cb 87%,#15060775);
+}
+#screen[data-weapon=bow]:has(> :is(.pause,.setup)){--hero:var(--legend-bow,var(--aftermath))}
+#screen[data-weapon=axe]:has(> :is(.pause,.setup)){--hero:var(--legend-axe,var(--aftermath))}
+#screen .pause .stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  color:#ecd0a7;font-weight:600;
+}
+#screen .pause .stats b{font-size:37rem;font-variant-numeric:lining-nums tabular-nums}
+#screen .pause .stats span+span{border-left:1px solid #ac793b66}
+#screen .pause .menuBox .actions .action{color:#f4d7a1;min-width:0}
+#screen .pause .menuBox .actions .action:before{background:var(--rail) bottom/100% var(--edge) no-repeat}
+#screen .pause .menuBox .actions .action:after{background:linear-gradient(0deg,#6e391b66,transparent)}
+#screen .setup .choices{align-items:stretch}
+#screen .setup .weaponPick,#screen .bookTab{
+  position:relative;border-color:transparent;border-bottom-color:#b684469c;
+  background:linear-gradient(0deg,#ad733313,transparent);
+}
+#screen .setup .weaponPick.active,#screen .bookTab[aria-pressed=true]{
+  background:linear-gradient(0deg,#c14b17a6,transparent 95%);border-bottom-color:#ffdb81;
+  box-shadow:inset 0 -3rem #ffcd73;
+}
+#screen .setup .weaponPick:hover,#screen .bookTab:hover{border-bottom-color:#ffda86;color:#ffe098}
+#screen .pact{width:273rem;padding:24rem 14rem;gap:11rem}
+#screen .pact b{font-size:27rem;line-height:1.38}
+#screen .pact p{font-size:19rem;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+#screen .pact .icon{width:93rem}
+#screen .pact:before{background:linear-gradient(145deg,#bc8545,transparent 58%,#87522c)}
+#screen .pact:after{background:linear-gradient(145deg,#2a1815,#0a070a 75%)}
+#screen .pact.selected:before{background:linear-gradient(100deg,#ed973f,#fff1ba,#f5ad49)}
+#screen .pact.selected:after{inset:max(2px,3rem);background:radial-gradient(ellipse at top,#af3511,#4a110c 63%,#220909)}
+#screen .pact.selected b{color:#fff2ce}
+#screen .pact.selected b:before{content:"";display:inline-block;width:.48em;aspect-ratio:1;background:#ffde81;rotate:45deg;margin:0 .42em .12em -.9em}
+
+@media (aspect-ratio > 1){
+  #screen:has(> :is(.pause,.setup)):before{
+    content:"";position:absolute;inset:0 55% 0 0;pointer-events:none;
+    background:var(--hero) center top/cover no-repeat;
+    mask-image:linear-gradient(90deg,#000 66%,#000e 77%,transparent 100%);
+  }
+  #screen :is(.pause,.setup){width:min(880rem,57vw);left:min(20vw,326rem)}
+  #screen .pause .menuBox{width:100%;padding:39rem 42rem}
+  #screen .pause .menuBox .line{margin:19rem 0}
+  #screen .setup .armChoices{margin:28rem 0 14rem}
+}
+
+/* Sun seal behind each offer. The icon and its rays share an axis. */
+#screen .choose{width:min(1180rem,95vw)}
+#screen .choose .offers{align-items:stretch}
+#screen .choose .boon{
+  --sigil:142rem;
+  --axis:126rem;
+  --stone:polygon(0 20rem,20rem 0,calc(100% - 20rem) 0,100% 20rem,100% calc(100% - 26rem),calc(100% - 26rem) 100%,26rem 100%,0 calc(100% - 26rem));
+  width:337rem;min-height:442rem;padding:20rem 23rem 22rem;
+  gap:11rem;filter:drop-shadow(0 8rem 6rem #000a);
+}
+#screen .boon:before,#screen .boon:after{clip-path:var(--stone)}
+#screen .boon:before{background:linear-gradient(130deg,#fff0a7,#9c5d25 17%,#ffda8b 29%,#70451f 56%,#ca8a3f 88%,#fdebaf)}
+#screen .boon:after{
+  inset:max(1px,3rem);
+  background:radial-gradient(ellipse var(--flare,75% 42%) at var(--center,50%) var(--axis),var(--tone),transparent),
+    linear-gradient(142deg,#311d15,#0b070b 35%,#120b0a 90%,#29120c);
+}
+#screen .boonTop{height:27rem;justify-content:space-between;letter-spacing:.03em}
+#screen .boon .icon{width:var(--sigil);filter:none;position:relative;clip-path:circle(50%)}
+#screen .boonTop:before{
+  content:"";position:absolute;inset:var(--axis) auto auto var(--center,50%);translate:-50% -50%;
+  width:calc(var(--sigil) * 1.4);aspect-ratio:1;background:var(--sun) center/100%;
+  pointer-events:none;opacity:.61;
+}
+#screen .boon h2{font-size:31rem;letter-spacing:.08em;text-indent:.08em;margin-top:13rem}
+#screen .boon h2:after{background:var(--rail);margin:4rem auto 0}
+#screen .boon p{font-size:19rem;line-height:1.46;color:#f1dfcf}
+#screen .boon .union{font-size:17rem;font-weight:600;color:#e8bf7e}
+#screen .boon .union.active{color:#ffcd61}
+#screen .boon .union.newLink{color:#8bfadd;background:linear-gradient(#11796824,transparent)}
+#screen .boon:is(:hover,:focus-visible):before,#screen .pact:enabled:is(:hover,:focus-visible):before{background:#ffdf89}
+#screen .boon:focus-visible:after{filter:brightness(1.35)}
+#screen .market{margin-top:27rem;gap:17rem}
+#screen .offerHead{margin:10rem auto 23rem}
+#screen .offerHead .bookLink{min-height:35rem}
+#screen .bookLink kbd{font-size:max(11px,16rem)}
+
+/* Each door carries its destination's light. Keep the bet separate. */
+#screen .route{width:min(1210rem,95vw)}
+#screen .path{
+  --gate:polygon(0 45rem,50% 0,100% 45rem,100% calc(100% - 22rem),calc(100% - 22rem) 100%,22rem 100%,0 calc(100% - 22rem));
+  width:529rem;filter:drop-shadow(0 5rem 7rem #0009);
+}
+#screen .path:before,#screen .path:after{clip-path:var(--gate)}
+#screen .path:before{background:linear-gradient(160deg,#ffeda8,#955a21 25%,#552809 67%,#ecb461)}
+#screen .path:after{
+  inset:max(2px,3rem);
+  background:linear-gradient(0deg,color-mix(in srgb,var(--light) 12%,#0c080b),#0e090b 38%);
+}
+#screen .path .vista{
+  margin:max(2px,3rem);height:264rem;
+  clip-path:polygon(0 45rem,50% 0,100% 45rem,100% 100%,0 100%);
+}
+#screen .vista:before{background:linear-gradient(transparent 34%,#0e090b79 70%,#0e090b 100%),var(--scene) center top/cover no-repeat}
+#screen .vista:after{content:"";position:absolute;bottom:4rem;width:64%;height:2rem;background:linear-gradient(90deg,transparent,var(--light),transparent)}
+#screen .vista kbd{top:55rem}
+#screen .vista h2{color:#ffedcb;font-size:41rem;line-height:1.3;margin-bottom:22rem}
+#screen .path .objective{padding-block:9rem 23rem}
+#screen .path .benefit{margin-inline:36rem;gap:21rem;border-color:#e7ae5d60}
+#screen .benefit .icon{clip-path:inset(0 0 5%)}
+#screen .path .benefit b{color:color-mix(in srgb,var(--light) 46%,#fff5cd)}
+#screen .path p,#screen .stake p{font-size:19rem;color:#ebddd0}
+#screen .path:is(:hover,:focus-visible):before{background:#ffe89f}
+#screen .stake{min-width:744rem}
+#screen .stake>i:last-child{font:800 max(10px,22rem)/1 Arial,sans-serif}
+#screen .stake.sworn:after{background:linear-gradient(165deg,#80210b,#34050c 80%)}
+
+/* Give the text-heavy chapters a wider reading measure. */
+#screen .guide .menuBox{width:971rem;padding-block:37rem}
+#screen .guide .tip{gap:24rem;align-items:center}
+#screen .tip .icon{width:76rem;border:0;mix-blend-mode:screen;clip-path:inset(3%)}
+#screen .guide .tip p{font-size:19rem;line-height:1.53;text-wrap:pretty}
+#screen .guide .tip b{font-size:24rem}
+#screen .guide .keyGuide{padding-top:18rem;border-top:1px solid #9d673864}
+#screen .guide .quickGuide{margin-top:16rem;text-align:center;color:#ffdb94}
+#screen .bookRow.lit{background:linear-gradient(90deg,transparent,#2cdabc15,transparent)}
+#screen .bookRow small,#screen .bookPage header small{font-weight:600}
+#screen .trialBox{width:996rem;padding:29rem}
+#screen .trialHero{height:198rem;box-shadow:none;mask-image:linear-gradient(90deg,transparent,#000 8% 94%,transparent)}
+#screen .trialBox>p{font-size:19rem;text-wrap:balance}
+#screen .badges{margin:21rem auto}
+#screen .badges .icon{clip-path:inset(3%)}
+#screen .badges span:not(.earned){opacity:.8}
+#screen #duel input{border:0;border-bottom:var(--edge) solid #dca553;background:#080609aa;color:#fff2d3}
+
+/* Compact landscape, including 16:9 phones and small desktop windows. */
+@media (aspect-ratio > 1) and ((max-height:610px) or (max-width:1030px)){
+  #screen:has(> :where(.pause,.setup,.guide,.book,.trials,.route,.choose)){
+    & .panel .action{padding:8rem 27rem;min-width:0;min-height:max(34px,68rem);font-size:max(11px,25rem)}
+    & .panel .small{font-size:max(11px,22rem);margin-top:13rem}
+    & .panel .sub,& .after{font-size:max(11px,24rem);margin:9rem auto 16rem}
+    & .actions{margin-top:22rem;gap:17rem}
+    & .panel h1{font-size:51rem}
+    & .panel .laurel{height:55rem;width:98rem}
+    & .menuBox{width:min(1200rem,100%);padding:27rem 41rem}
+    & .menuBox:after{background-size:26rem 10rem}
+  }
+  #screen :is(.pause,.setup){width:60vw;left:18vw}
+  #screen .pause .actions .action{min-width:16vw}
+  #screen .pause .menuBox{padding:26rem 13rem}
+  #screen .pause :is(.stats,.menuBox p,.inventory span,.links span){font-size:max(11px,23rem)}
+  #screen .setup .armChoices{margin-top:19rem}
+  #screen .weaponPick{padding:9rem 16rem;gap:7rem;min-height:32px;font-size:max(11px,25rem)}
+  #screen .weaponPick .icon{width:52rem}
+  #screen .pact{width:32%;padding:17rem 13rem;min-height:204rem;gap:7rem}
+  #screen .pact p{font-size:max(11px,24rem);line-height:1.35}
+  #screen .pact .icon{width:77rem}
+  #screen .heat,#screen .heat small{font-size:max(11px,24rem)}
+  #screen .heat button{width:max(30px,56rem);height:max(30px,56rem);font-size:max(16px,28rem)}
+  #screen .choose{width:min(1440rem,96vw)}
+  #screen .choose .boon{--sigil:107rem;--axis:94rem;width:442rem;min-height:427rem;padding:14rem 19rem;gap:5rem}
+  #screen .boon h2{font-size:32rem;margin-top:9rem}
+  #screen .boonTop{font-size:max(10px,22rem);height:24rem}
+  #screen .boon p{font-size:max(11px,25rem);line-height:1.36}
+  #screen .boon .union{font-size:max(10px,23rem);line-height:1.35}
+  #screen .offerHead{margin:6rem 0 16rem}
+  #screen .bookLink,#screen .receipt{font-size:max(11px,24rem)}
+  #screen .market{margin:18rem 0}
+  #screen .market .action strong{font-size:max(11px,25rem)}
+  #screen .route{width:min(1380rem,96vw)}
+  #screen .path{width:634rem}
+  #screen .path .vista{height:203rem}
+  #screen .path p,#screen .stake p{font-size:max(11px,24rem);line-height:1.36}
+  #screen .path .objective{padding-block:5rem 16rem}
+  #screen .path .benefit{min-height:128rem}
+  #screen .stake{min-width:865rem;margin-top:24rem}
+  #screen .stake b,#screen .path b,#screen .stake span{font-size:max(12px,25rem)}
+  #screen .guide .tip p,#screen .guide .quickGuide,#screen .keyGuide>div,#screen .trialBox>p,#screen .trialHero b,
+  #screen .trialHero span,#screen .badges,#screen #codeError,#screen #duel input{font-size:max(11px,23rem)}
+  #screen .guide .tip b{font-size:max(12px,28rem)}
+  #screen :is(.guide,.choose) kbd{font-size:max(11px,16rem)}
+  #screen .panel.guide{width:min(1240rem,94vw)}
+  #screen .panel.guide .menuBox{width:100%;padding-block:23rem}
+  #screen .guide .tip{margin-top:8rem}
+  #screen .guide .tip p{line-height:1.43}
+  #screen .trialHero{height:157rem}
+  #screen #duel input{width:505rem}
+  #screen .panel.book{width:min(1370rem,96vw)}
+  #screen .bookRow{grid-template-columns:62rem 160rem 1fr 122rem}
+  #screen .bookRow b,#screen .bookPage header span,#screen .pact b{font-size:max(11px,26rem)}
+  #screen .book .bookPage{width:100%;min-height:0;padding-block:18rem 24rem}
+  #screen .bookRow span,#screen .bookRow small,#screen .bookPage header small,#screen .bookTab small{font-size:max(10px,23rem)}
+  #screen .bookTabs{margin-bottom:10rem}
+  #screen .bookTab{min-height:83rem}
+  #screen .book .actions{margin-top:18rem}
+}
+
+/* Stack offerings in portrait. Keep each shop price with its action. */
+@media (aspect-ratio <= 1){
+  #screen:has(> :where(.pause,.setup,.guide,.book,.trials,.route,.choose)){
+    --blade:polygon(0 50%,9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%);
+    --veil:radial-gradient(ellipse,#070407fa 15%,#0a0509e8 60%,#07040865 95%);
+    background-size:cover,cover,auto max(100%,100dvh);
+    padding-block:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom));
+    & .place{gap:3vw}
+    & .panel .small{font-size:clamp(12px,3.45vw,19px);margin-top:12px}
+    & .panel .action{min-width:0;min-height:43px;padding:10px 4vw;font-size:clamp(13px,3.7vw,21px)}
+    & .panel .menuBox{width:100%;padding:5vw 3.8vw}
+    & .menuBox:after{inset:3px 0;background-size:19px 7px}
+  }
+  #screen:has(> :is(.pause,.setup)){padding-top:min(42vw,18dvh)}
+  #screen:has(> :is(.pause,.setup)):before{
+    content:"";position:absolute;inset:0 0 auto;height:min(72vw,34dvh);pointer-events:none;
+    background:var(--hero) center 11%/cover no-repeat;
+    mask-image:linear-gradient(#000 25%,#000a 54%,transparent);
+  }
+  #screen .pause .stats b{font-size:clamp(18px,5.5vw,32px)}
+  #screen .pause .menuBox .actions .action{font-size:clamp(12px,3.5vw,21px);padding-inline:3vw}
+  #screen .setup .pact{width:91vw;gap:1.5vw 3vw;min-height:0;padding:3.6vw 5vw}
+  #screen .setup .pact .icon{width:16vw}
+  #screen .pact b{font-size:min(4.6vw,26px)}
+  #screen .pact p{font-size:clamp(12px,3.5vw,21px)}
+  #screen .setup .pact.selected b:before{position:absolute;right:5vw;top:50%;translate:0 -50%}
+  #screen .heat{gap:2.7vw}
+  #screen .weaponPick{min-height:43px}
+  #screen :is(.choose,.route){width:94vw}
+  #screen .choose .boon{
+    --sigil:17vw;--axis:50%;--center:14vw;--flare:48% 83%;
+    width:100%;min-height:29vw;gap:5px 4vw;padding:3vw 4vw;
+    grid-template-columns:20vw 1fr;grid-template-rows:auto 1fr auto;
+  }
+  #screen .boonTop{
+    display:flex;grid-area:1/2;align-self:center;justify-content:flex-end;gap:3px;
+    font-size:clamp(11px,3vw,17px);height:auto;
+  }
+  #screen .boon h2{font-size:clamp(17px,4.6vw,28px);margin:0;line-height:1.34}
+  #screen .boonTop kbd{font-size:inherit;min-width:1.4em}
+  #screen .choose .boon .icon{justify-self:center}
+  #screen .boon p{font-size:clamp(13px,3.5vw,21px);text-wrap:pretty}
+  #screen .boon .union{font-size:clamp(11px,3.2vw,19px)}
+  #screen .choose .market{display:grid;grid-template-columns:1.13fr 1fr 1fr;gap:1vw}
+  #screen .choose .market .action{flex-direction:column;padding:6px 1vw;gap:3px;font-size:clamp(12px,3.5vw,21px);height:100%}
+  #screen .market .action strong{font-size:1.02em}
+  #screen .choose .bookLink{min-height:36px;font-size:min(3.8vw,19px)}
+  #screen .route .path{
+    --gate:var(--cut);
+    width:100%;
+  }
+  #screen .path .vista{height:auto;clip-path:inset(0);margin:2px}
+  #screen .vista:before{background-position:50% 0}
+  #screen .vista h2{font-size:4.6vw;margin-bottom:4vw}
+  #screen .vista kbd{font-size:12px;width:20px;height:21px;top:9px;right:8px}
+  #screen .path .objective{padding-block:4vw 3vw}
+  #screen .path .benefit{margin-inline:3vw}
+  #screen .path p,#screen .stake p,#screen .trialBox>p,#screen .trialHero b,#screen .trialHero span{font-size:clamp(12px,3.4vw,21px)}
+  #screen .stake{min-width:0}
+  #screen .stake>i:last-child{font-size:4vw}
+  #screen .guide .tip{gap:3vw}
+  #screen .guide .tip .icon{width:12vw}
+  #screen .guide .tip b{font-size:clamp(15px,4.2vw,25px)}
+  #screen .guide .tip p{font-size:clamp(13px,3.5vw,21px)}
+  #screen .trialHero{height:32vw}
+  #screen #duel input{min-width:0}
+  #screen #duel .action{flex-shrink:0}
+  #screen .trialBox .actions{margin-top:12px}
+  #screen .badges{margin:5vw auto}
+  #screen .book .bookPage{padding:4.1vw 3vw}
+  #screen .bookTab small,#screen .bookRow small,#screen .bookPage header small{font-size:max(11px,3.1vw)}
+}
+
+/* Portrait tablets can fit the three pacts in a single row. */
+@media (aspect-ratio <= 1) and (min-width:450px){
+  #screen .guide .tip p{font-size:clamp(14px,2.5vw,19px)}
+  #screen .pause .inventory .icon{width:5vw}
+  #screen .pause .inventory span{font-size:min(2.5vw,18px)}
+  #screen .pause .menuBox{padding:3.1vw 3.4vw}
+  #screen .bookPage header b{font-size:clamp(19px,3.8vw,32px)}
+  #screen .book .sub{font-size:clamp(13px,2.7vw,20px);margin:5px auto 10px}
+  #screen .setup .choices{display:flex;gap:2vw}
+  #screen .setup .pact{display:flex;gap:1.5vw;width:29vw;padding:2vw 1vw;text-align:center}
+  #screen .setup .pact .icon{width:10vw}
+  #screen .setup .pact.selected b:before{position:static;translate:none}
+  #screen .choose .boon{
+    --sigil:min(12vw,101px);--center:12vw;min-height:min(17.5vw,152px);
+    padding-block:1.25vw;gap:4px 3vw;grid-template-columns:16vw 1fr;
+  }
+  #screen .boon h2{font-size:clamp(19px,3.1vw,26px)}
+  #screen .boon p{font-size:clamp(14px,2.4vw,19px)}
+  #screen .boon .union{font-size:clamp(12px,2.1vw,17px)}
+  #screen .boon .union svg{width:1.2em;height:1.2em}
+  #screen .choose .receipt{font-size:min(3.1vw,20px)}
+  #screen .market .action .icon{width:1.37em;height:1.37em}
+  #screen .trialHero{height:25vw}
+  #screen .path .vista{min-height:29vw}
+  #screen .path .benefit{min-height:13vw;padding-block:1.9vw}
+  #screen .path .objective{padding-block:2.2vw 1.9vw}
+  #screen .route :is(b,.stake span),#screen .badges,#screen .weaponPick{font-size:min(3.25vw,28px)}
+  #screen .route .stake{padding-block:1.8vw}
+  #screen .book .bookTab{min-height:13vw}
+  #screen .bookTab .icon{width:6vw}
+  #screen .bookTab b,#screen .bookRow b{font-size:clamp(17px,3vw,26px)}
+  #screen .bookTab small,#screen .bookRow small,#screen .bookPage header small{font-size:clamp(13px,2.3vw,22px)}
+  #screen .bookRow{min-height:9vw;grid-template-columns:9vw 1fr auto;gap:3px 2vw;padding:4px 0}
+  #screen .bookRow .icon{width:7vw}
+  #screen .bookRow span{font-size:clamp(14px,2.45vw,21px)}
+  #screen .book .bookPage{padding-block:2.1vw}
+}
+@media (4/5 <= aspect-ratio <= 1) and (min-width:580px){
+  #screen:has(> :is(.pause,.setup)){padding-top:11dvh}
+  #screen :is(.pause,.guide,.book,.trials) .menuBox{padding-block:1.8vw}
+  #screen .book .sub,#screen .route .sub{margin:5px auto}
+  #screen .route :is(.path p,.stake p){font-size:min(2.5vw,20px)}
+  #screen .route .path .vista{min-height:25vw}
+  #screen .choose .offers{gap:1vw}
+  #screen .choose .after{margin:6px auto}
+  #screen .panel .badges{margin:2.2vw 0}
+  #screen .panel .trialHero{height:22vw}
+  #screen .book .bookTab{flex-direction:row;min-height:9vw;gap:.6vw}
+  #screen .bookTab .icon{width:5vw}
+  #screen .bookPage header{grid-template-columns:auto 1fr auto;gap:2vw}
+  #screen .bookPage header span{grid-area:auto;font-size:min(2.6vw,20px)}
+  #screen .bookPage header b{font-size:3.3vw}
+  #screen .book .bookRow{min-height:8.1vw}
+  #screen .bookRow span{font-size:min(2.2vw,19px)}
+  #screen .bookTab small{font-size:min(2.1vw,20px)}
+}
+
+/* Small handsets still need the return action below the fifth book entry. */
+@media (max-width:340px) and (max-height:740px){
+  #screen .book .bookPage{padding-inline:1vw}
+  #screen .bookRow{grid-template-columns:9vw 1fr auto}
+  #screen .bookRow .icon{width:9vw}
+  #screen .book .bookTabs{gap:1px}
+  #screen .book .sub{max-width:95vw}
+  #screen .panel.book .actions{margin-top:6px}
+}
+@media (aspect-ratio <= 1) and (max-width:449px) and ((max-height:740px) or (min-aspect-ratio:11/20)){
+  #screen:has(> :is(.pause,.setup)){padding-top:12dvh}
+  #screen:has(> :is(.pause,.setup)):before{height:24dvh}
+  #screen .setup .pact{padding-block:2vw}
+  #screen .setup .choices{gap:7px;margin:10px 0}
+  #screen :is(.setup,.guide,.book) .sub{margin:7px auto}
+  #screen .guide .tip{margin-bottom:7px}
+  #screen .guide .tip p{font-size:12px;line-height:1.42}
+  #screen .bookTab{min-height:19vw;gap:1vw}
+  #screen .bookTab .icon{width:8vw}
+  #screen .bookRow{min-height:14vw;gap:0 4px;padding:3px 0}
+  #screen .bookRow span{line-height:1.28}
+  #screen .bookPage header{margin:2px 0 5px}
+  #screen .choose .offers{gap:7px}
+  #screen .choose .boon{--sigil:min(15vw,59px);padding-block:7px;gap:3px 3vw;min-height:90px}
+  #screen .boon p{font-size:12px;line-height:1.36}
+  #screen .union{padding-top:3px}
+  #screen .choose .after{margin:6px auto}
+}
+
+@media (hover:none),(prefers-reduced-motion:reduce){
+  #screen :is(.boon,.path):is(:hover,:focus-visible){transform:none}
+}
+@media (hover:none){
+  #screen .boon:hover:after,#screen .path:hover .vista{filter:none}
+  #screen :is(.vista,.boonTop) kbd{display:none}
+}
+
+/* Race honours are cut into the darker strip below the victory laurels.
+   A won crest is solid, an unmet goal has a hollow outline. */
+.ending .crests,.ending .crests span{display:inline-flex;align-items:center;justify-content:center}
+.ending .crests{gap:1.34em;font-family:Georgia,var(--title);font-weight:800;letter-spacing:0;white-space:nowrap}
+.ending .crests span{color:#bfb1a1;gap:.3em}
+.ending .crests svg{width:1.5em;height:1.19em;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:square}
+.ending .crests .earned{color:#ffe4a3}
+.ending .crests .earned svg{fill:#ffb13e;stroke:#ffe297;filter:drop-shadow(0 .04em .26em #ff51099a)}
+@media (max-aspect-ratio:1/1){
+  #screen .ending .crests,.ending .crests{gap:.85em;font-size:clamp(12px,3.55vw,20px)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .ending .crests .earned svg{animation:seat .36s .11s ease-out backwards}
+  .ending .crests .earned:nth-child(2) svg{animation-delay:.2s}
+  .ending .crests .earned:nth-child(3) svg{animation-delay:.29s}
+  @keyframes seat{0%{opacity:0;transform:translateY(-.26em) scale(1.42)}70%{transform:translateY(.04em) scale(.92)}100%{opacity:1;transform:none}}
+}
+
+#screen.ending .resultsFoot{font-size:max(11px,17rem);line-height:1.46;letter-spacing:0;text-wrap:balance}
+@media (max-aspect-ratio:1/1){
+  #screen.ending .resultsFoot{font-size:clamp(12px,3.35vw,19px);margin:10px auto 2px}
+}
+
+#screen .after .pace{white-space:nowrap;font-variant-numeric:tabular-nums}
+#screen .after .pace.ahead{color:#80f7da}
+#screen .after .pace.behind{color:#ffb18d}
+#screen .after .pace:after{content:"·";padding-left:.72em;color:#dfad65}
+@media(max-width:390px){
+  #screen .after:has(.pace){gap:1.5vw;font-size:clamp(12px,3.6vw,14px)}
+}

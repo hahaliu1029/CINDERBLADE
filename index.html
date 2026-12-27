@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="ash-challenge" content="">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#090609">
+  <meta name="description" content="烬狱之刃 CINDERBLADE。俯视角动作肉鸽。斩断锁链，驯服冥犬，带它杀上蚀日王座。支持键鼠、触屏和手柄。">
+  <title>烬狱之刃 · CINDERBLADE</title>
+  <meta property="og:title" content="CINDERBLADE · 烬狱之刃">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="斩断锁链，带上三首冥犬，杀向蚀日王座。Break the chains. Win the hound. Slay the king.">
+  <meta property="og:image" content="https://hahaliu1029.github.io/CINDERBLADE/docs/media/cover.webp">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="A scarlet-plumed warrior and the King of the Eclipse face off across the Cinderblade title.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="art/portrait.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="phone.css">
+  <link rel="stylesheet" href="temple-menus.css">
+  <link rel="stylesheet" href="highlight.css">
+  <link rel="stylesheet" href="pad.css">
+  <link rel="stylesheet" href="language.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="0.16" y2="1">
+      <stop stop-color="#fff4bb"/><stop offset=".28" stop-color="#e7ae51"/><stop offset=".54" stop-color="#ffdf8d"/><stop offset=".72" stop-color="#84411e"/><stop offset="1" stop-color="#eab563"/>
+    </linearGradient>
+    <linearGradient id="blood" x1="0" y1="0" x2="0.03" y2="1">
+      <stop stop-color="#ff9181"/><stop offset=".13" stop-color="#ff4831"/><stop offset=".43" stop-color="#ed1d19"/><stop offset=".86" stop-color="#a50818"/><stop offset="1" stop-color="#e81b1a"/>
+    </linearGradient>
+    <linearGradient id="spirit" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#c3fff6"/><stop offset=".23" stop-color="#2aebd1"/><stop offset=".8" stop-color="#089b99"/><stop offset="1" stop-color="#00c7b1"/>
+    </linearGradient>
+    <clipPath id="hpMask"><path d="M5 13 H297 L282 28 H7Z"/></clipPath>
+    <symbol id="skull" viewBox="0 0 48 48">
+      <path fill="url(#metal)" stroke="#251209" stroke-width="2" d="M12 36 5 32 8 25 5 18 7 10 14 5 25 3 36 6 42 12 43 20 40 26 42 32 35 35 33 43 28 42 27 37 25 44 20 43 19 38 17 43 13 42Z"/>
+      <path fill="#20100d" d="M10 17 21 22 19 28 13 29 10 25ZM37 17 27 22 29 28 35 28 38 24ZM24 26 20 34 24 32 28 34ZM18 4 23 9 20 12 25 16 24 12 27 9 24 5Z"/>
+    </symbol>
+    <symbol id="audioIcon" viewBox="0 0 32 32">
+      <path d="M3 12H9L17 5V27L9 20H3Z" fill="currentColor"/>
+      <path d="M21 10Q27 16 21 22M24 6Q34 16 24 26" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="muteIcon" viewBox="0 0 32 32">
+      <path d="M3 12H9L17 5V27L9 20H3Z" fill="currentColor"/>
+      <path d="M21 12 29 20M29 12 21 20" stroke="currentColor" stroke-width="2.8"/>
+    </symbol>
+    <symbol id="pauseIcon" viewBox="0 0 32 32">
+      <path d="M6 4H13V28H6ZM19 4H26V28H19Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="fullscreenIcon" viewBox="0 0 32 32">
+      <path d="M4 13V5H13M19 5H28V13M28 19V27H19M13 27H4V19" fill="none" stroke="currentColor" stroke-width="3"/>
+    </symbol>
+    <symbol id="bookIcon" viewBox="0 0 32 32">
+      <path d="M2 5Q10 3 16 8Q21 4 30 5V25Q21 24 16 28Q11 24 2 25ZM16 8V27M6 11 12 12M6 15 12 16M26 11 20 12M26 15 20 16" stroke="currentColor" stroke-width="2" fill="none"/>
+    </symbol>
+    <symbol id="flourish" viewBox="0 0 106 48">
+      <path d="M104 32Q76 34 45 25L10 14Q38 18 60 25L39 13 62 18 84 30 65 9 80 15 98 30 87 9 96 15ZM91 34 68 35 43 31 67 41ZM66 30 44 26 25 25 44 32ZM44 22 27 14 11 12 25 19ZM28 15 15 7 0 5 13 12Z" fill="url(#metal)"/>
+      <path d="M100 32 82 38 70 46 89 42Z" fill="#bb7b37"/>
+    </symbol>
+    <symbol id="mouse" viewBox="0 0 20 28">
+      <rect x="2.2" y="1.7" width="15.6" height="24.6" rx="7.6" stroke="currentColor" stroke-width="2.2" fill="none"/>
+      <path d="M2 12H18M10 2V12" stroke="currentColor" stroke-width="2"/>
+      <path d="M10 2Q2 2 2 12H10Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="rune" viewBox="0 0 48 48">
+      <path d="M24 0 28 16 41 7 32 20 48 24 32 28 41 41 28 32 24 48 20 32 7 41 16 28 0 24 16 20 7 7 20 16Z" fill="url(#metal)"/>
+      <path d="M24 17 30 24 24 31 18 24Z" fill="#7f3718"/>
+    </symbol>
+  </defs>
+</svg>
+<main id="game">
+  <canvas id="board" tabindex="0" aria-label="烬狱之刃战场。开场 1 至 3 选择兵器，WASD 移动，按住 J 攻击，空格冲刺，E 绝技，Q 奥义，Esc 暂停。"></canvas>
+  <div id="hud" hidden>
+    <section class="vitals" aria-label="生命与冲刺次数">
+      <div class="bars">
+        <svg viewBox="0 0 333 68">
+          <path fill="#140d0e" stroke="#08060a" stroke-width="5" d="M2 8 284 8 322 2 302 21 315 20 277 39 264 39 234 58 0 58Z"/>
+          <path fill="url(#metal)" stroke="#351b10" stroke-width="1.5" d="M0 4H242L229 8H271L325 0 298 22 315 18 281 37H253L238 45H2Z"/>
+          <path fill="#240e12" d="M0 10H302L282 31H2Z"/>
+          <path fill="#ffeb99" d="M26 5H242L230 7H26ZM268 9 316 3 295 12ZM226 33 286 31 303 24 281 35Z"/>
+          <g clip-path="url(#hpMask)">
+            <rect width="299" height="18" y="12" fill="#430e14"/>
+            <rect id="lost" width="298" height="20" y="11" fill="#ffae52"/>
+            <rect id="hpFill" width="298" height="19" y="12" fill="url(#blood)"/>
+            <path opacity=".30" fill="#ffcb99" d="M10 13H269L244 15H10Z"/>
+          </g>
+          <path d="M0 36H266L245 57H0Z" fill="#100c0b" stroke="#aa7238" stroke-width="2"/>
+          <g id="charges"></g>
+          <path d="M256 52 272 39 288 37 263 49 245 60 0 60V58H242Z" fill="url(#metal)"/>
+        </svg>
+        <div id="hpText">100 / 100</div>
+      </div>
+      <img class="portrait" src="art/portrait.webp" alt="">
+      <div id="relics" aria-label="已获得的神赐"></div>
+    </section>
+    <aside id="loadout" aria-label="开战前选择兵器"></aside>
+    <div class="cutaway" aria-hidden="true"></div>
+    <div id="challengeTools"><button id="sprintButton" title="切换百斩试炼 (B)"><svg><use href="#skull"/></svg><span>60 秒百斩</span></button><button id="challengeButton" title="今日试炼和挑战码 (T)"><svg><use href="#rune"/></svg><span>今日试炼</span></button></div>
+    <header class="stage">
+      <div class="place"><svg class="laurel"><use href="#flourish"/></svg><span id="location"></span><svg class="laurel flip"><use href="#flourish"/></svg></div>
+      <div class="wave"><i></i><span id="phase"></span><i></i></div>
+      <div class="boss" hidden><div id="bossHp"></div></div>
+      <div id="runTag" hidden></div>
+    </header>
+    <div class="tools">
+      <div class="count" title="本局击杀"><svg><use href="#skull"/></svg><span id="kills">0</span></div>
+      <div class="count" title="金币"><i class="icon coin"></i><span id="money">0</span></div>
+      <button class="metal sound" aria-label="静音" title="静音 (M)"><svg><use href="#audioIcon"/></svg></button>
+      <button id="pause" class="metal" aria-label="暂停" title="暂停 (Esc)"><svg><use href="#pauseIcon"/></svg></button>
+    </div>
+    <div id="combo" hidden><strong></strong><em>连击</em><div></div></div>
+    <div id="notice" role="status"></div>
+    <div class="moveHelp">
+      <div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><span>移动</span>
+      <span class="assist">按住 <kbd>J</kbd> 自动瞄准</span>
+    </div>
+    <div class="abilities">
+      <i class="rail"></i>
+      <button data-action="slash" aria-label="斩击，按住左键或 J 连斩">
+        <span class="slot"><i class="icon sword"></i><b></b><em></em></span>
+        <span class="bind"><kbd><svg><use href="#mouse"/></svg>左键</kbd><kbd class="letter">J</kbd><span>斩击</span></span>
+      </button>
+      <button data-action="dash" aria-label="冲刺，按空格或 K">
+        <span class="slot"><i class="icon dash"></i><b></b><em></em></span>
+        <span class="bind"><kbd>空格</kbd><span>冲刺</span></span>
+      </button>
+      <button data-action="nova" aria-label="绝技 · 炎爆，按右键或 E">
+        <span class="slot"><i class="icon nova"></i><b></b><em></em></span>
+        <span class="bind"><kbd><svg class="flip"><use href="#mouse"/></svg>右键</kbd><kbd class="letter">E</kbd><span>绝技</span></span>
+      </button>
+      <button data-action="ult" aria-label="奥义，怒气集满后按 Q">
+        <span class="slot"><i class="icon"></i><b></b><em></em></span>
+        <span class="bind"><kbd>Q</kbd><span>奥义</span></span>
+      </button>
+      <i class="rail flip"></i>
+    </div>
+    <div class="more">
+      <button id="language" lang="en" title="Switch to English">EN</button>
+      <button id="help" title="操作指南 (H)"><svg><use href="#bookIcon"/></svg>操作指南</button>
+      <button id="fullscreen" class="bare" aria-label="切换全屏" title="切换全屏 (F)"><svg><use href="#fullscreenIcon"/></svg></button>
+    </div>
+    <div id="joystick" aria-hidden="true"><i></i><span><svg viewBox="0 0 48 48"><use href="#rune"/></svg></span></div>
+  </div>
+  <div id="screen" hidden aria-live="polite"></div>
+  <div id="loading" role="status">
+    <img class="duelArt" src="art/duel.webp" alt="">
+    <img class="kingCrop" src="art/duel.webp" alt="">
+    <div>
+      <img class="gameTitle" src="art/wordmark.webp" alt="烬狱之刃">
+      <b>CINDERBLADE</b>
+      <i></i><span>点燃冥火</span><button type="button" hidden>重新加载</button>
+    </div>
+  </div>
+</main>
+<script src="language.js"></script>
+<script src="assets.js"></script>
+<script src="engine.js"></script>
+<script src="blessings.js"></script>
+<script src="rules-en.js"></script>
+<script src="bronze.js"></script>
+<script src="bronze-gl.js"></script>
+<script src="cast.js"></script>
+<script src="motion.js"></script>
+<script src="ambience.js"></script>
+<script src="impacts.js"></script>
+<script src="currents.js"></script>
+<script src="herald.js"></script>
+<script src="knell.js"></script>
+<script src="oath.js"></script>
+<script src="omens.js"></script>
+<script src="fetter.js"></script>
+<script src="inscriptions.js"></script>
+<script src="art.js"></script>
+<script src="audio/bank.js"></script>
+<script src="audio.js"></script>
+<script src="records.js"></script>
+<script src="replay.js"></script>
+<script src="movie.js"></script>
+<script src="highlights.js"></script>
+<script src="pad.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

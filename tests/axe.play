@@ -1,0 +1,35 @@
+// Axe at 1440 × 810 · Chrome, seed 29, 60 Hz. Prefix with + to hold, - to release.
+// Integers advance frame time. % waits on CSS only. @ clicks client pixels, ! clicks a menu button.
+digit3 28 #axe h 1 %305 #manual
+!resume @1015,532,down,right @1015,532,up,right +a +j 58 #surge
+20 -a 8 #tell
+17 +a space 10 -a 13 #phase
++d +s 39 -s 28 #cut 86 #after
+-d +a 59 space 53 -a 75 #next
++d 31 q 13 #super 44 +s 24 -s 46 #hoop
++w 53 -d +a 30 -w 65 -a 98 -j %290 #bless
+digit3 %260 #fork
+!stake digit2 6 #arrive
+@1091,365,down,right @1091,365,up,right +d +w +j 24 space 18 -d -w 33 #beetle
++d +s 47 -d 35 -s 55 #hunt
++w +a 22 -a space 19 -w +a 77 -a 15 #chase
++d 52 -d 70 -j %260 #paid
+!extra %240 digit2 %260 #teal
+digit1 %210 digit1 %255 !stake digit1 6 #fire
+@795,727,down,right @795,727,up,right +s +j 22 -s 7 q 27 #lava
++s 35 -s 13 +d space 15 #pull 45 -d #flame
++w 35 -w 15 +a 28 space 81 -a 37 #coal
+-j 67 %252 #reward
+digit2 %120 digit2 %220 #trial !stake digit2 8 #field
+@1015,306,down,right @1015,306,up,right +d +w +j 27 -w 14 -d 10 #beam
+69 +a space 10 -a 21 #ram
++d 52 -d +s 33 -s #champ
+40 +w space 12 -w 28 #judge 74 -j %265 #verdict
+!extra %195 digit2 %132 digit1 %142 digit1 38 #royal
+e +j 38 #regent 14 +w space 12 -w 16 #cross
+15 +w space 14 -w +a 44 -a #shield
++d +s 36 -d 42 q 52 -s #dim 37 #newphase
++d space 68 -d 32 +w +a 16 #break
+27 space 21 -w 69 -a 45 #second
+27 +d space 15 -d 7 e 56 #last 65 -j %264 #fin
+74 %470 #score

@@ -1,0 +1,111 @@
+/* Only the most recently used controller affects the interface. Keep the
+   keyboard labels intact so changing input devices is instantaneous. */
+body[data-pad]{
+  & .bind kbd,& .weapons kbd,& .moveHelp>*,& #joystick{display:none}
+  & .moveHelp{display:block;text-align:left;font-size:18rem;line-height:1.7}
+  & .moveHelp:after{
+    content:"左摇杆 / 十字键　移动\A " var(--pad-rt) " 连斩　 ·　" var(--pad-menu) " 暂停";
+    white-space:pre;color:#ffe8b8;
+  }
+  & .padAudio{
+    position:absolute;right:0;bottom:calc(100% + 10rem);
+    color:#ffe4a0;white-space:nowrap;font:700 17rem/1.65 var(--title);
+    padding:0 10rem;border-block:1rem solid #d4a85d91;background:#0a0508d1;
+  }
+  & [data-action=slash]{--face:var(--pad-x);--tint:#93dcff}
+  & [data-action=dash]{--face:var(--pad-a);--tint:#a0f1c2}
+  & [data-action=nova]{--face:var(--pad-y);--tint:#ffda7a}
+  & [data-action=ult]{--face:var(--pad-b);--tint:#ff9a83}
+  & .bind:before{
+    content:var(--face);color:var(--tint);border:1.6rem solid currentColor;
+    width:26rem;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+    background:#120b09e6;box-shadow:0 2rem 5rem #050206;font:bold 17rem/1 Arial,sans-serif;
+  }
+  & .weapons{position:relative}
+  & .weapons:after{
+    position:absolute;top:100%;left:50%;translate:-50% 3rem;
+    content:var(--pad-lb) " ‹　换兵器　› " var(--pad-rb);
+    font:700 16rem/1.5 var(--title);white-space:nowrap;color:var(--gold);
+    background:linear-gradient(90deg,transparent,#0a0508de 15% 85%,transparent);padding-inline:22rem;
+  }
+  & #challengeTools button svg{display:none}
+  & #challengeTools button:before{
+    font:700 15rem/1.55 Georgia,serif;letter-spacing:0;color:#ffedbe;
+    border:1rem solid #ba8c4f;border-radius:3rem;padding-inline:6rem;background:#190f0fe6;
+  }
+  & #sprintButton:before{content:var(--pad-view)}
+  & #challengeButton:before{content:var(--pad-lt)}
+
+  /* Hardware focus must remain legible even after a mouse click, when
+     Chrome would normally suppress the keyboard focus indicator. */
+  & #screen button[data-click]:focus{
+    outline:max(2px,3rem) solid #92ffe8;outline-offset:max(1px,2rem);
+    filter:drop-shadow(0 0 7rem #00d9ae85);scroll-margin:10px;
+  }
+  & #screen button[data-click]:focus:is(.action,.boon,.path,.stake,.pact,.metal){
+    outline:none;
+    &:before{
+      inset:min(-1px,-2rem);
+      background:linear-gradient(117deg,#edfff7,#60ffdf 15%,#abfff0 39%,#1dc9b6 67%,#b0ffdd);
+    }
+  }
+  & #screen .pause .menuBox .actions .action:focus:after{background:linear-gradient(#171519,#0d3534)}
+  & #screen :is(.boon,.path):not(:focus):hover{transform:none}
+  & #screen :is(.boonTop,.vista,.bookLink) kbd{font-size:0}
+  & #screen :is(.boonTop,.vista) kbd{visibility:hidden}
+  & #screen :is(.boonTop,.vista,.bookLink) kbd{
+    min-width:0;width:max(19px,27rem);height:auto;aspect-ratio:1;
+    border-radius:50%;border-width:max(1px,1.6rem);place-content:center;
+  }
+  & #screen button:focus :is(.boonTop,.vista) kbd{visibility:visible;border-color:#92ffe8}
+  & #screen button:focus :is(.boonTop,.vista) kbd:before{
+    content:var(--pad-a);font:bold max(12px,18rem)/1 Arial,sans-serif;color:#a5ffeb;
+  }
+  & #screen .bookLink kbd:before{content:var(--pad-x);font:bold max(10px,14rem)/1.4 Arial,sans-serif}
+  & #screen .pause>.small{font-size:0}
+  & #screen .pause>.small:after{
+    content:var(--pad-a) " 确认　·　" var(--pad-b) " 返回　·　" var(--pad-menu) " 继续战斗";
+    font:700 max(11px,17rem)/1.5 var(--title);
+  }
+}
+body[data-pad=ps]{
+  & [data-action=slash]{--tint:#ffb2d6}
+  & [data-action=dash]{--tint:#93dcff}
+  & [data-action=nova]{--tint:#92ffe8}
+  & .bind:before{font-size:20rem}
+}
+/* A phone can switch from virtual controls to a paired pad mid-run. */
+@media (aspect-ratio > 1){
+  body.touch[data-pad]{
+    & .more{left:auto;right:35rem;bottom:35rem}
+    & .abilities{right:auto;left:50%;transform:translateX(-50%);bottom:23rem}
+    & .moveHelp{font-size:23rem}
+    & .bind:before{width:30rem;font-size:21rem}
+  }
+}
+@media (aspect-ratio <= 1){
+  body[data-pad]{
+    & .moveHelp{font-size:3vw;left:3vw;bottom:calc(var(--foot)*.5 - 7.6vw)}
+    & .moveHelp:after{content:"左摇杆 / 十字键移动\A " var(--pad-rt) " 连斩\A " var(--pad-menu) " 暂停"}
+    & .abilities{left:auto;right:2.8vw;bottom:calc(var(--foot)*.5 - 6vw);gap:2vw;transform:none}
+    & .abilities button{width:13.5vw}
+    & .abilities .rail{display:none}
+    & .abilities .slot{width:13vw;height:13vw}
+    & .bind{font-size:3vw}
+    & .bind:before{width:3.7vw;font-size:3vw}
+    & .more{flex-direction:row;left:0;right:0;bottom:2%}
+    & .padAudio{position:static;order:-1}
+    & .weapons:after,& #challengeTools button:before,& .padAudio{font-size:2.7vw}
+  }
+}
+@media (3/5 <= aspect-ratio <= 1){
+  body[data-pad]{
+    /* The two rows below the arena share a baseline, including on a
+       square viewport with a language switch or the sound prompt. */
+    --pad-floor:max(1%,calc(env(safe-area-inset-bottom,0px) + .5vw));
+    & .more{left:3vw;right:auto;bottom:var(--pad-floor);scale:.86;transform-origin:left bottom}
+    & .moveHelp{bottom:calc(var(--pad-floor) + 6.65vw);font-size:2.7vw;line-height:1.46}
+    & .abilities{bottom:3%;scale:.78;transform-origin:right bottom}
+    & .padAudio{font-size:2.1vw}
+  }
+}

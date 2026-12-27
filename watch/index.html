@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090507">
+  <title>烬狱之刃 · 实战预告 | CINDERBLADE</title>
+  <meta name="description" content="斩断锁链，带着三首冥犬杀上蚀日王座。看 51 秒实战，进入影片里的百斩试炼。Watch the CINDERBLADE trailer, then play the run.">
+  <meta property="og:title" content="CINDERBLADE · 烬狱之刃">
+  <meta property="og:description" content="Watch the trailer. Play the same run. 51 秒实战，挑战片中纪录。">
+  <meta property="og:image" content="https://hahaliu1029.github.io/CINDERBLADE/docs/media/cover.webp">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="video.other">
+  <meta property="og:video" content="https://hahaliu1029.github.io/CINDERBLADE/watch/intro.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1280">
+  <meta property="og:video:height" content="720">
+  <link rel="icon" href="../art/portrait.webp">
+  <link rel="stylesheet" href="cinema.css">
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol viewBox="0 0 64 64" id="sun">
+      <g stroke="currentColor" fill="none">
+        <circle cx="32" cy="32" r="20.5" stroke-width="1.5"/>
+        <circle cx="32" cy="32" r="23.2" stroke-width="1.5" stroke-dasharray="1 3.05"/>
+      </g>
+      <path fill="currentColor" d="M32 0l2 10h-4ZM32 64l-2-10h4ZM0 32l10-2v4ZM64 32l-10 2v-4ZM9 9l9 6-3 3ZM55 9l-6 9-3-3ZM9 55l6-9 3 3ZM55 55l-9-6 3-3ZM29 18l3-5 3 5-1 16 7 2-1 4-6-2-1 7 1 2-2 3-2-3 1-2-1-7-6 2-1-4 7-2Z"/>
+    </symbol>
+    <symbol viewBox="0 0 24 24" id="arrow"><path fill="currentColor" d="m1 12 5-2 10 .4-4-6.8L23 12l-11 8.4 4-6.8L6 14Z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="download"><path stroke="currentColor" fill="none" stroke-width="1.8" d="M12 2v14m-6-6 6 6 6-6M3 15v6h18v-6"/></symbol>
+    <symbol viewBox="0 0 28 28" id="play"><path d="M6 3 25 14 6 25Z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+<main>
+  <header>
+    <h1><a class="brand" data-game href="../index.html"><svg aria-hidden="true"><use href="#sun"/></svg>CINDERBLADE</a></h1>
+    <div class="trait"></div>
+    <a id="language" href="?lang=en" lang="en">EN</a>
+    <a class="open" href="../index.html" data-game><span data-en="Play">进入游戏</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </header>
+  <section class="stage">
+    <div class="left">
+      <div class="frame">
+        <video id="film" controls preload="metadata" playsinline poster="../docs/media/cover.webp" width="1280" height="720" aria-label="烬狱之刃实战预告，内嵌中英字幕" src="intro.mp4"></video>
+        <button id="start" type="button" hidden>
+          <span><svg aria-hidden="true"><use href="#play"/></svg><strong data-en="Play trailer">播放预告</strong><time>00:51</time></span>
+        </button>
+        <div id="error" hidden role="alert"><span data-en="Video unavailable in this browser.">浏览器未能载入影片。</span>
+          <a href="intro.mp4" download data-en="Save the MP4">下载 MP4</a>
+        </div>
+      </div>
+      <div class="subtitles" hidden>
+        <span data-en="Chapters">影片章节</span>
+        <p id="caption" dir="auto"></p>
+        <button id="restore" type="button" aria-label="退出放大">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="2" d="M9 3v6H3m12-6v6h6M9 21v-6H3m12 6v-6h6"/></svg>
+        </button>
+      </div>
+      <nav id="chapters" aria-label="影片章节" hidden>
+        <button data-time="0"><time>00:00</time><span data-en="The hound">冥犬倒戈</span></button>
+        <button data-time="12.8"><time>00:13</time><span data-en="Weapons">三件兵器</span></button>
+        <button data-time="20"><time>00:20</time><span data-en="The wager">血祭岔路</span></button>
+        <button data-time="31.2"><time>00:31</time><span data-en="The king">破盾弑王</span></button>
+        <button data-time="42"><time>00:42</time><span data-en="100 kills">六十秒百斩</span></button>
+      </nav>
+    </div>
+    <aside>
+      <img alt="" src="../art/legend-bow.webp" width="1024" height="1536">
+      <div class="tally">
+        <h2 data-en="Sunbow · 100 Kills">逐日弓 · 百斩试炼</h2>
+        <div class="score"><span data-en="Beat">挑战</span><b>12,731</b><span data-en="pts">分</span></div>
+        <p><strong>44.69</strong> <span data-en="sec">秒</span> <i></i> <strong>134</strong> <span data-en="hit combo">连击</span></p>
+        <a class="duel" data-game href="../index.html#run=X100-000000T+12731"><span data-en="Play this run">挑战片中同一局</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </aside>
+  </section>
+  <footer>
+    <div>
+      <a id="wide" href="https://github.com/hahaliu1029/CINDERBLADE/releases/latest/download/CINDERBLADE-Trailer.mp4"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Trailer">横屏预告</span> <small>1080p60</small></a>
+      <a id="vertical" href="https://github.com/hahaliu1029/CINDERBLADE/releases/latest/download/CINDERBLADE-100.mp4"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="100 kills">竖屏百斩</span> <small>9:16</small></a>
+    </div>
+    <a href="https://github.com/hahaliu1029/CINDERBLADE" rel="noreferrer">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</main>
+<script src="captions.js"></script>
+<script src="cinema.js"></script>
+</body>
+</html>

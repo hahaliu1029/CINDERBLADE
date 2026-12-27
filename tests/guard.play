@@ -1,0 +1,35 @@
+// Keyboard trial on seed 29. Sword, three wagers, port, forge and garden.
+// Recorded on installed Chrome with a 60 Hz presentation clock.
+digit1 28 #sword +j +a +s 34 -s 24 #pot
+15 space 11 -a e 27 #ignite +d 63 #retreat
+24 -d 11 +d space 12 -d 27 #turn
++a 37 -a 72 #wave2
+7 +a space 13 -a 39 +d 64 -d #rush
++a +w 56 -w 16 -a e 16 q 24 #fire +d 69 #travel
+-d -j 62 %255 #bless
+digit3 %310 !stake %170 #stake digit1 4 #port
++w 48 -w 75 #guard1
+e 25 +a +s 53 #lit space 11 -a -s +j 33 #left
+9 +s space 11 -s 59 #leftbar
+-j +w 30 -w +j 48 #guard2
++d 5 space 16 30 #axe 46 #cash
+54 -d 32 e 35 #progress 75 -j %250 #cards
++s 25 -s 13 +j 47 -j 67 %300 #choice
+!extra %210 #bought digit2 %245 #pick2
+digit1 %133 digit1 %213 !stake digit1 3 #forge +j +w 26 space 11 -w 23 e 33 #heat
++a 10 space 17 -a +s 19 -s 38 #west +d +s 89 -s -d #south
+q +s 54 -s #wheel 49 +d +w 64 -w 44 -d #east
+-j 73 %320 #forged
+digit2 %220 digit2 %220 !stake digit1 7 #garden +j +a +w 16 -w 33 e 76 #bloom
+-a +d 60 space 9 52 -d 140 #moon
++a +s 63 -s q 30 #burn 91 -a 131 #survive
++d 16 +w 39 -w 25 space 11 e 59 #split -d 124 #edge
++w +d space 8 -d 25 -w #dash 79 +s 35 -s +a 45 q 83 -a #onslaught
++d 50 -d 36 e 61 +s 62 -s -j 111 %224 #gift
+!extra %130 digit2 %170 digit1 %191 digit1 21 #king 32 +j +w 16 e 25 #peek
+17 -w 34 +w space 7 -w 38 #kingface 43 #chain
++s space 11 -s 14 #severed 63 e 35 #altar
++d space 43 -d #eastBrand 43 +a +w q 64 -w 40 #westBrand
++w space 45 -w -a 54 e 21 #collapse +d +s 66 -s -d 60 #regent
+27 space 59 -j 34 #smite 131 %327 #verdict
+end

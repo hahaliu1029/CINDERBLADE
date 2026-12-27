@@ -1,0 +1,26 @@
+# Masters and generation metadata never ship with the source.
+/dev/sound/
+/烬狱之刃.html
+/百斩战绩.png
+/*.html.part
+/CINDERBLADE*.html
+/CINDERBLADE*.png
+/SHA256SUMS
+*.mp4
+!/watch/intro.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.dat
+*.log
+*.tmp
+.film-*/
+.ash-*/
+.DS_Store
+.env
+.env.*
+node_modules/
+/coverage/
+/screenshots/
+/dist/

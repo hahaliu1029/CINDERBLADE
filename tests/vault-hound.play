@@ -1,0 +1,30 @@
+#start
++j 5 #opening5 10 #opening15 25 #opening40
+23 #opening63 25 #opening88
++a +w 20 space 6 #dodge 12 e 8 #eruption -w
++s 18 #zone 16 space 8 #save -a -s 34 #fight5
++d 40 -d 24 #close
+14 +d space 8 #cross 6 -d 16 #cross2
+q +a 16 #ult1 26 #ult2 -a 30 #ult3
++d +w 58 #wave2
+-w 34 space 10 -d +s 44 #flask
+23 -s +a 41 space 20 #wave2b
++w 36 e 12 #finish1 -w -a -j 85 %350 #draft
+c 2 %250 #book
+arrowRight arrowRight 1 %250 #book5
+escape 1 %250 digit3 1 %250 #route1
+!stake 1 %230 #stake digit2 16 #scarab 46 #scarab2
++j +d space 26 +w 28 -w 22 #vault1
+-d +w e 38 #vault2 -w +a 39 #vault3
+-a +d 47 +w 24 #vault4
+-w -d 17 #vault5 q 12 #vault6 32 #vault7 71 #vault8
+-j 35 %300 #draft2
+!heal 1 %200 !extra 1 %200 digit2 2 %240 #after1 digit3 2 %240 #after2
+digit1 1 %300 #lastcard digit1 1 %300 #fork2
+!stake 1 digit2 32 #hound 110 #hound2
++j 45 #houndWind
+68 #houndLeap 34 #houndImpact 42 #houndClose
+35 #maw 90 #maw2 76 #maw3
+75 #houndLow 100 #houndLow2 115 #houndLow3
+100 -j 35 %250 #draft3
+end

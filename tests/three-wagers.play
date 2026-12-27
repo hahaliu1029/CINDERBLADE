@@ -1,0 +1,12 @@
++j +a +s 32 -s 22 space 25 -a e 55 +d space 60 42 -d 55 +a 40 -a 150 #empty
+q 40 #waste 70 #wave2
++d 55 e 43 space 32 -d +w +d 27 -d 21 -w +a space 89 -a 45 -j 68 %540
+digit3 2 %450 @991,712 digit2 12 +j +d space 20 +w 20 -w e 55 -d +w 25 -w +a 65 -a +a 75 q 90 -a -j 70 %350 #offer2
+@915,682 %270 @521,676 %270 digit2 2 %300 digit1 4 %280 #forced
+digit1 4 %310 @1000,714 digit2 8 +j 72 60 e 180 +d 25 space 20 -d 110 +w space 15 -w 21 +s 61 -s e 48 #dogLow
+12 #dog12 10 #dog22 6 #dog28 q 150
+-j 130 %360 @505,680 1 %260 digit3 4 %290 digit2 4 %400
+@1000,714 digit2 60 +j 81 +d +w 23 space 17 -d -w e 143 155 50 q 101
+-j @490,672 4 %290 digit1 4 %300 digit1 81
++j 60 e 18 q 89 120 +a +w 40 -w 32 -a 99 +d +s 69 -s 95 -d e 93 300 -j 190 %550 #won
+end

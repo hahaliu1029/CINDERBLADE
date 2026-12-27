@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.mp4 binary
+*.jpg binary
+*.wasm binary
+/audio/bank.js linguist-generated=true
+/bronze.js linguist-generated=true
+*.play text eol=lf
