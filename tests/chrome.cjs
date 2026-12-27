@@ -151,7 +151,10 @@ async function start(){
     }else{
       // A cold CDN can return video metadata before the player script.
       // Sample the first visible frame before any interaction.
-      server.delay?.set('watch/cinema.js',650)
+      if(server.delay){
+        server.delay.set('watch/cinema.js',650)
+        server.delay.set('watch/intro.mp4',new Promise(resolve=>{server.releaseMovie=resolve}))
+      }
       await call('Page.addScriptToEvaluateOnNewDocument',{source:`
         if(location.pathname.endsWith('/watch/'))requestAnimationFrame(function first(){
           const main=document.querySelector('main')

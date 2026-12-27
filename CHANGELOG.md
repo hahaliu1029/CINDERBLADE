@@ -2,8 +2,8 @@
 
 ## [网页预告 · Trailer player](https://hahaliu1029.github.io/CINDERBLADE/watch/)
 
-- 按指定语言显示首帧。封面加载时先展示剑与弓的徽记，保持播放按钮和章节位置不变。平板与矮窗口中的战绩使用单行排版。游戏和两支发行影片不变。
-- The player opens in the selected language. Sword and bow emblems hold the layout while artwork loads. Score details fit on one line on tablets and short windows. The game and both release videos are unchanged.
+- 按指定语言显示首帧。封面加载时先展示剑与弓的徽记，保持播放按钮和章节位置不变。平板与矮窗口中的战绩使用单行排版。跳转等待超过 0.6 秒时，字幕栏显示目标章节和时间。游戏和两支发行影片不变。
+- The player opens in the selected language. Sword and bow emblems hold the layout while artwork loads. Score details fit on one line on tablets and short windows. While buffering for more than 0.6 seconds, the subtitle area shows the requested chapter and time. The game and both release videos are unchanged.
 
 ## [1.0.0](https://github.com/hahaliu1029/CINDERBLADE/releases/tag/v1.0.0)
 

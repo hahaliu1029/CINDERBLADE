@@ -72,6 +72,18 @@ video::cue{font:700 clamp(16px,3.45vmin,36px)/1.32 Georgia,"Songti SC",serif;col
 }
 .subtitles span:after{scale:-1 1}
 #caption{text-wrap:balance}
+#buffer{display:flex;align-items:center;justify-content:center;gap:.58em;font-size:max(14px,.91em);color:var(--amber)}
+#buffer time{letter-spacing:.045em;font-variant-numeric:tabular-nums}
+#buffer strong{font-weight:700;color:var(--bone);padding-left:.63em;border-left:1px solid #a16939}
+#buffer svg{width:1.55em;height:1.55em}
+@media (prefers-reduced-motion:no-preference){
+  #buffer svg{animation:embers 1.4s ease-in-out infinite alternate}
+  @keyframes embers{to{filter:drop-shadow(0 0 .38em #fd6a08);color:#fff2cd}}
+}
+@media (max-width:360px){
+  #buffer{font-size:13px;gap:.38em}
+  .expanded #buffer svg{display:none}
+}
 :lang(zh-CN) #caption{letter-spacing:.06em}
 /* The poster layer replaces a lightweight title plate as soon as the
    image is decoded. A slow connection never exposes native black chrome. */

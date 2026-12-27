@@ -22,7 +22,10 @@ async function serve(published){
     const file=path.join(here,name)
     if(!fs.existsSync(file)||!fs.lstatSync(file).isFile())return end(404)
     if(blocked.has(name)){requests.push({name,status:503});return end(503)}
-    if(delay.has(name))await new Promise(resolve=>setTimeout(resolve,delay.get(name)))
+    if(delay.has(name)){
+      const hold=delay.get(name)
+      await (typeof hold==='number'?new Promise(resolve=>setTimeout(resolve,hold)):hold)
+    }
     if(res.destroyed)return
     const size=fs.statSync(file).size
     const headers={'content-type':types[name.split('.').pop()],'accept-ranges':'bytes','cache-control':'max-age=90'}
@@ -53,8 +56,36 @@ async function inspect({server,read,call,wait,click,tap,shot,until,size,en}){
   await until('window.firstCinemaFrame',timeout)
   assert.deepEqual(await read('window.firstCinemaFrame'),[en?'en':'zh-CN',en?'Play this run':'挑战片中同一局',false,false,false],
     'Initial paint must use the requested language and the final poster layout')
-  await until('document.querySelector("#film")?.readyState>=1',timeout)
   const film='document.querySelector("#film")'
+  if(server.releaseMovie){
+    // Before metadata, use two chapter buttons and switch languages.
+    // Deliver the original byte range only once the last choice is visible.
+    await click('#chapters button:nth-child(4)')
+    await until('document.querySelector("#buffer")?.hidden===false')
+    const waiting=()=>read('document.querySelector("#buffer").innerText')
+    assert.ok((await waiting()).includes(en?'The king':'破盾弑王'))
+    assert.ok((await waiting()).includes('00:31'))
+    await shot('watch-wait')
+    await click('#language')
+    await size(320,568,true)
+    await wait(180)
+    await click('#chapters button:nth-child(5)')
+    await until('document.querySelector("#buffer").innerText.includes("00:42")')
+    assert.ok((await waiting()).includes(en?'六十秒百斩':'100 kills'))
+    assert.ok(await read('document.querySelector("#caption").hidden&&document.documentElement.scrollWidth<=innerWidth'))
+    await shot('watch-wait-320')
+    server.delay.delete('watch/intro.mp4')
+    server.releaseMovie()
+    await until(film+'.currentTime>42.08&&!'+film+'.seeking&&!'+film+'.paused',timeout)
+    await until('document.querySelector("#buffer").hidden&&!document.querySelector("#caption").hidden')
+    assert.ok(await read(film+'.currentTime<45'))
+    await read(film+'.pause()')
+    await size(1440,810)
+    await call('Page.navigate',{url:server.origin+'watch/'+(en?'?lang=en':'')})
+    await wait(175)
+    await until('window.firstCinemaFrame && !document.querySelector("#start").hidden',timeout)
+  }
+  await until(film+'.readyState>=1',timeout)
   const meta=await read('['+film+'.videoWidth,'+film+'.videoHeight,'+film+'.duration]')
   assert.deepEqual(meta.slice(0,2),[1280,720])
   assert.ok(Math.abs(meta[2]-51.2)<.1)
@@ -107,6 +138,7 @@ async function inspect({server,read,call,wait,click,tap,shot,until,size,en}){
   const line=(t,english=en)=>cues.find(([a,b])=>a<=t&&t<b)?.[english?3:2]||''
   assert.equal(await read(caption+'.textContent'),line(0))
   assert.ok(await read(film+'.controls && '+caption+'.getBoundingClientRect().top>='+film+'.getBoundingClientRect().bottom'))
+  assert.ok(await read('document.querySelector("#buffer").hidden'))
   await shot('watch-running')
   for(const [n,time] of [[4,42],[1,12.8],[3,31.2],[0,0],[2,20]]){
     await click('#chapters button:nth-child('+(n+1)+')')
@@ -163,8 +195,10 @@ async function inspect({server,read,call,wait,click,tap,shot,until,size,en}){
   const {nodes}=await call('Accessibility.getFullAXTree')
   const seekbar=nodes.find(n=>n.role.value==='slider'&&n.properties.some(p=>p.name==='valuemax'&&Math.abs(p.value.value-meta[2])<.1))
   assert.ok(seekbar,'Native seek bar missing')
+  const seekStart=Date.now()
   await press(seekbar,.835)
-  await until(film+'.currentTime>'+prior+'+1&&!'+film+'.seeking')
+  await until(film+'.currentTime>'+prior+'+1&&!'+film+'.seeking',timeout)
+  console.log('native seek',Date.now()-seekStart,'ms')
   assert.ok(await read(film+'.paused'))
   const targetTime=await read(film+'.currentTime')
   assert.ok(Math.abs(targetTime-meta[2]*.835)<1,'Unexpected native seek '+targetTime)

@@ -17,6 +17,39 @@ document.addEventListener('DOMContentLoaded',function(){
   const zhTitle=document.title,zhFilm=film.getAttribute('aria-label')
   const cues=window.CinderbladeCaptions||[]
   let active=-1,fullscreen=false
+  const buffer=$('#buffer'),time=buffer.querySelector('time'),chapter=buffer.querySelector('strong')
+  let timer=0
+  function loading(){
+    return !film.error&&!film.ended&&start.hidden&&!fullscreen&&$('#error').hidden&&
+      (film.seeking||film.readyState<2||(!film.paused&&film.readyState<3))
+  }
+  function describeWait(){
+    const t=film.currentTime
+    const mark=marks.findLast(button=>Number(button.dataset.time)<=t)||marks[0]
+    const label=mark.querySelector('span').textContent
+    const stamp='00:'+String(Math.round(t)).padStart(2,'0')
+    if(time.textContent!==stamp)time.textContent=stamp
+    if(chapter.textContent!==label)chapter.textContent=label
+  }
+  function clearWait(){
+    clearTimeout(timer)
+    timer=0
+    buffer.hidden=true
+    caption.hidden=false
+  }
+  // Only replace the current subtitle for sustained waits. Leave the native
+  // transport and all chapter buttons available to change course mid-seek.
+  function checkWait(){
+    if(!loading())return clearWait()
+    if(!buffer.hidden)return describeWait()
+    if(!timer)timer=setTimeout(()=>{
+      timer=0
+      if(!loading())return
+      describeWait()
+      caption.hidden=true
+      buffer.hidden=false
+    },600)
+  }
 
   // The native player owns its fullscreen surface. Reuse the same cues there
   // and listen for native cut boundaries while the inline tracks are hidden.
@@ -34,6 +67,7 @@ document.addEventListener('DOMContentLoaded',function(){
     const cue=start.hidden&&cues.find(([from,to])=>from<=t&&t<to)
     const text=cue?cue[en?3:2]:''
     if(caption.textContent!==text)caption.textContent=text
+    if(!buffer.hidden)describeWait()
   }
   function syncTracks(){
     tracks.forEach((track,i)=>{
@@ -43,6 +77,7 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   function setFullscreen(on){
     fullscreen=on
+    checkWait()
     if(on)collapse()
     if(film.ended)film.controls=on
     syncTracks()
@@ -116,11 +151,13 @@ document.addEventListener('DOMContentLoaded',function(){
     collapse()
     start.hidden=nav.hidden=panel.hidden=true
     $('#error').hidden=false
+    clearWait()
   }
   function reveal(){
     film.controls=true
     start.hidden=heading.hidden=true
     update()
+    checkWait()
   }
   function jump(at){
     if(film.error)return showError()
@@ -141,8 +178,11 @@ document.addEventListener('DOMContentLoaded',function(){
   for(const b of marks)b.onclick=()=>jump(Number(b.dataset.time))
   film.addEventListener('error',showError)
   film.addEventListener('play',reveal)
+  for(const event of ['waiting','seeking','seeked','pause','loadeddata','canplay'])film.addEventListener(event,checkWait)
+  film.addEventListener('playing',clearWait)
   for(const event of ['timeupdate','seeking','seeked','pause'])film.addEventListener(event,update)
   film.addEventListener('ended',()=>{
+    clearWait()
     collapse()
     const hadFocus=document.activeElement===film
     film.controls=fullscreen
