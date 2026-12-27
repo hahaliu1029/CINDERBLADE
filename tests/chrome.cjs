@@ -148,6 +148,20 @@ async function start(){
     if(mode==='stream'){
       await call('Network.setCacheDisabled',{cacheDisabled:true})
       server.delay.set('art/chamber.webp',1500)
+    }else{
+      // A cold CDN can return video metadata before the player script.
+      // Sample the first visible frame before any interaction.
+      server.delay?.set('watch/cinema.js',650)
+      await call('Page.addScriptToEvaluateOnNewDocument',{source:`
+        if(location.pathname.endsWith('/watch/'))requestAnimationFrame(function first(){
+          const main=document.querySelector('main')
+          if(!main?.checkVisibility({visibilityProperty:true}))return requestAnimationFrame(first)
+          window.firstCinemaFrame=[document.documentElement.lang,
+            document.querySelector('.duel span')?.textContent,
+            document.querySelector('#start')?.hidden,document.querySelector('#chapters')?.hidden,
+            document.querySelector('#film')?.controls]
+        })
+      `})
     }
   }
   await call('Page.navigate',{url:target})

@@ -50,6 +50,9 @@ async function serve(published){
 async function inspect({server,read,call,wait,click,tap,shot,until,size,en}){
   const timeout=server.requests?20000:120000
   assert.equal(fs.readFileSync(path.join(here,'watch/captions.js'),'utf8'),source,'Run node dev/captions.cjs after editing the cuts')
+  await until('window.firstCinemaFrame',timeout)
+  assert.deepEqual(await read('window.firstCinemaFrame'),[en?'en':'zh-CN',en?'Play this run':'挑战片中同一局',false,false,false],
+    'Initial paint must use the requested language and the final poster layout')
   await until('document.querySelector("#film")?.readyState>=1',timeout)
   const film='document.querySelector("#film")'
   const meta=await read('['+film+'.videoWidth,'+film+'.videoHeight,'+film+'.duration]')
@@ -64,7 +67,7 @@ async function inspect({server,read,call,wait,click,tap,shot,until,size,en}){
   const issues=[]
   await until('[...document.images].every(i=>i.complete&&i.naturalWidth)',timeout)
   await read('document.fonts.ready.then(()=>true)')
-  const viewports=[[1440,810],[1280,720],[1024,768],[912,1000],[768,1024],[568,320],[640,360],[844,390],[932,430],[430,932],[390,844],[360,800],[320,568],[2560,1080]]
+  const viewports=[[1440,810],[1280,720],[1200,564],[1024,768],[872,600],[912,1000],[768,1024],[568,320],[640,360],[844,390],[932,430],[430,932],[390,844],[360,800],[320,568],[2560,1080]]
   const layout='["#film","#chapters","aside"].map(s=>document.querySelector(s).getBoundingClientRect().top)'
   const poster=new Map()
   for(const [w,h] of viewports){
@@ -83,6 +86,10 @@ async function inspect({server,read,call,wait,click,tap,shot,until,size,en}){
           for(const [left,top,r,b,prev] of row)if(Math.min(r,right)-Math.max(left,x)>1&&Math.min(b,bottom)-Math.max(top,y)>1)errors.push([prev,'overlap',tag])
           row.push([x,y,right,bottom,tag])
         }
+      }
+      for(const el of document.querySelectorAll('.tally h2,.tally p span,.duel span')){
+        if(el.getBoundingClientRect().height>parseFloat(getComputedStyle(el).fontSize)*1.65||
+          el.scrollWidth>el.clientWidth+2)errors.push([el.textContent,'wrapped or clipped'])
       }
       if(document.documentElement.scrollWidth>innerWidth)errors.push('scroll x')
       if(innerWidth>=1024&&innerHeight>=720&&document.documentElement.scrollHeight>innerHeight)errors.push('scroll y '+document.documentElement.scrollHeight)

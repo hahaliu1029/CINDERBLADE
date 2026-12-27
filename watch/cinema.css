@@ -18,6 +18,7 @@ body{
     url(../art/kennel.webp) center top/cover no-repeat fixed,#080507
 }
 [hidden]{display:none!important}
+.preparing main{visibility:hidden}
 .defs{position:absolute}
 a,button{font:inherit;color:inherit;text-decoration:none;touch-action:manipulation}
 button{cursor:pointer;appearance:none;background:none;border:0;padding:0}
@@ -72,9 +73,17 @@ video::cue{font:700 clamp(16px,3.45vmin,36px)/1.32 Georgia,"Songti SC",serif;col
 .subtitles span:after{scale:-1 1}
 #caption{text-wrap:balance}
 :lang(zh-CN) #caption{letter-spacing:.06em}
-#start{position:absolute;inset:1px;display:grid;align-items:start;justify-items:center;overflow:hidden}
+/* The poster layer replaces a lightweight title plate as soon as the
+   image is decoded. A slow connection never exposes native black chrome. */
+#start{
+  position:absolute;inset:1px;display:grid;place-items:center;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 50% 12%,#6b1b0c,#190507 57%,#070307 86%)
+}
+#start>i{display:grid;justify-items:center;gap:.74em;color:var(--amber);font:700 clamp(15px,2vw,38px) var(--roman);letter-spacing:.2em}
+#start>i svg{width:2.7em;height:2.7em;filter:drop-shadow(0 0 .65em #f2370475)}
+#start:after{content:"";position:absolute;inset:0;background:url(../docs/media/cover.webp) center/cover no-repeat}
 #start>span{
-  position:absolute;top:80%;left:50%;transform:translate(-50%,-50%);isolation:isolate;
+  position:absolute;z-index:1;top:80%;left:50%;transform:translate(-50%,-50%);isolation:isolate;
   color:var(--bone);font-size:clamp(16px,1.35vw,24px);font-weight:800;line-height:1;letter-spacing:.11em;
   padding:.84em 1.8em;white-space:nowrap;gap:.75em;
   filter:drop-shadow(0 .32em .8em #000);transition:filter .18s
@@ -112,6 +121,10 @@ aside{
   background:radial-gradient(ellipse at 50% 100%,#4a140b 0%,#100607 66%);box-shadow:0 9px 50px #060204aa;
   border-block:1px solid #bb7a39
 }
+.sunbow{
+  position:absolute;inset:28% auto auto 50%;transform:translate(-50%,-50%);z-index:-3;
+  width:60%;height:39%;color:#da9b52;filter:drop-shadow(0 0 .5rem #dc3c13b0)
+}
 aside img{position:absolute;top:0;width:100%;height:100%;max-height:79%;object-fit:cover;object-position:50% 8%;z-index:-2;mask-image:linear-gradient(#000 61%,transparent 97%)}
 aside:before{content:"";position:absolute;inset:0;z-index:-1;box-shadow:inset 0 -3vw 3vw #090409a6;border-inline:1px solid #ffad4733}
 .tally{padding:2vw .6em 2.25vw;background:linear-gradient(transparent,#16090882 24%,#0b070687);text-shadow:0 2px 3px black}
@@ -147,6 +160,7 @@ html[lang=en] :is(.duel,.tally h2,#start span){letter-spacing:.025em}
   .stage{grid-template-columns:1fr;gap:1.5em}
   .left{gap:.95em}
   aside{align-items:center;min-height:min(48vw,21em);justify-content:end;background:radial-gradient(ellipse at 49% 108%,#551204,#140909 68%)}
+  .sunbow{inset:50% auto auto 23%;width:31%;height:70%}
   aside img{width:54%;height:100%;max-height:none;object-position:50% 19%;mask-image:linear-gradient(100deg,#000 55%,transparent 96%)}
   .tally{width:min(50vw,23em);background:none;padding:1.35em 0}
   .tally p{gap:.32em}
@@ -203,7 +217,6 @@ html[lang=en] :is(.duel,.tally h2,#start span){letter-spacing:.025em}
   aside{min-height:38vh}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.ended #start{background:url(../docs/media/cover.webp) center/cover}
 @media (min-aspect-ratio:3/2) and (min-width:871px) and (min-height:541px){
   body{padding-block:1.8vh 1.6vh}
   main{width:min(90vw,156vh,1632px);gap:2.2vh}
@@ -215,6 +228,7 @@ html[lang=en] :is(.duel,.tally h2,#start span){letter-spacing:.025em}
 }
 @media (min-width:871px) and (max-height:680px){
   aside{align-self:stretch}
+  .sunbow{top:25%;width:48%;height:30%}
   aside img{height:71%;object-position:50% 5%}
   .tally h2{font-size:14px}
   .tally{padding-bottom:1.12em}
@@ -239,6 +253,20 @@ html[lang=en] :is(.duel,.tally h2,#start span){letter-spacing:.025em}
   #chapters{min-height:3.72em}
   html[lang=en] #chapters{grid-template-columns:1.08fr .98fr 1fr .96fr .98fr}
   footer a{min-height:2.5em}
+}
+/* On short landscape displays the width of the score panel depends on
+   the height of the movie. Size the type from the panel itself. */
+@media (min-width:871px) and (aspect-ratio>1/1){
+  aside{container-type:inline-size}
+  @container (max-width:280px){
+    .tally{min-width:0;padding-inline:3cqw}
+    .tally h2{font-size:clamp(13px,6.4cqw,16px);white-space:nowrap;gap:.46em}
+    .score{font-size:clamp(12px,6cqw,16px)}
+    .score b{font-size:clamp(35px,18.7cqw,47px)}
+    .tally p{gap:.3em;font-size:clamp(12px,5.98cqw,15px);white-space:nowrap}
+    .tally i{margin-inline:.13em}
+    .duel{font-size:clamp(14px,6.7cqw,16px);width:98%;gap:.45em;white-space:nowrap}
+  }
 }
 /* Some browsers expose the fullscreen control but deny the OS request.
    Keep this video in place so the native timeline and audio survive. */

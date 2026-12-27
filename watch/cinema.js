@@ -1,12 +1,16 @@
-;(function(){
+// Keep the unlocalized controls out of the very first rendered frame,
+// even when the document itself arrives in several network packets.
+document.documentElement.classList.add('preparing')
+document.addEventListener('DOMContentLoaded',function(){
   'use strict'
+  document.documentElement.classList.remove('preparing')
   const url=new URL(location.href)
   let saved
   try{saved=localStorage.getItem('cinderblade.lang')}catch{}
   let en=(url.searchParams.get('lang')||saved)==='en'
   const $=selector=>document.querySelector(selector)
   const film=$('#film'),start=$('#start'),nav=$('#chapters'),lang=$('#language')
-  const panel=$('.subtitles'),caption=$('#caption'),frame=film.parentElement
+  const panel=$('.subtitles'),caption=$('#caption')
   const heading=panel.querySelector('span'),restore=$('#restore')
   const marks=Array.from(nav.querySelectorAll('button'))
   const labels=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.textContent])
@@ -114,7 +118,6 @@
     $('#error').hidden=false
   }
   function reveal(){
-    frame.classList.remove('ended')
     film.controls=true
     start.hidden=heading.hidden=true
     update()
@@ -143,11 +146,10 @@
     collapse()
     const hadFocus=document.activeElement===film
     film.controls=fullscreen
-    frame.classList.add('ended')
     $('#start strong').textContent=en?'Replay trailer':'重播预告'
     start.hidden=heading.hidden=false
     update()
     if(hadFocus&&!fullscreen)start.focus({preventScroll:true})
   })
   update()
-})()
+},{once:true})
